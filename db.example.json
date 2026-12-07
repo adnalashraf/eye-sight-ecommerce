@@ -1,0 +1,153 @@
+
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Classic Black Frame",
+      "price": 1499,
+      "category": "Eyeglasses",
+      "brand": "Eye Sight",
+      "description": "A timeless black frame designed for everyday comfort and style.",
+      "material": "Acetate",
+      "color": "Black",
+      "image": "https://placehold.co/600x450/e8edf5/172554?text=Classic+Black",
+      "stock": 10
+    },
+    {
+      "id": "2",
+      "name": "Premium Blue Frame",
+      "price": 1999,
+      "category": "Eyeglasses",
+      "brand": "Eye Sight",
+      "description": "A premium blue frame with a modern and elegant finish.",
+      "material": "TR90",
+      "color": "Blue",
+      "image": "https://placehold.co/600x450/dbeafe/1e40af?text=Premium+Blue",
+      "stock": 8
+    },
+    {
+      "id": "3",
+      "name": "Classic Sunglasses",
+      "price": 2499,
+      "category": "Sunglasses",
+      "brand": "Eye Sight",
+      "description": "Classic sunglasses offering a stylish everyday look.",
+      "material": "Metal",
+      "color": "Black",
+      "image": "https://placehold.co/600x450/e2e8f0/0f172a?text=Classic+Sunglasses",
+      "stock": 5
+    },
+    {
+      "id": "4",
+      "name": "Luxury Gold Frame",
+      "price": 2999,
+      "category": "Eyeglasses",
+      "brand": "Eye Sight",
+      "description": "Luxury gold-tone eyewear for a sophisticated appearance.",
+      "material": "Stainless Steel",
+      "color": "Gold",
+      "image": "https://placehold.co/600x450/fef3c7/92400e?text=Luxury+Gold",
+      "stock": 6
+    },
+    {
+      "id": "5",
+      "name": "Urban Square Frame",
+      "price": 1799,
+      "category": "Eyeglasses",
+      "brand": "Eye Sight",
+      "description": "A bold square frame made for a confident modern look.",
+      "material": "Acetate",
+      "color": "Black",
+      "image": "https://placehold.co/600x450/e5e7eb/111827?text=Urban+Square",
+      "stock": 12
+    },
+    {
+      "id": "6",
+      "name": "Aviator Classic",
+      "price": 2799,
+      "category": "Sunglasses",
+      "brand": "Eye Sight",
+      "description": "Iconic aviator sunglasses with a premium finish.",
+      "material": "Metal",
+      "color": "Gold",
+      "image": "https://placehold.co/600x450/fef3c7/78350f?text=Aviator+Classic",
+      "stock": 7
+    },
+    {
+      "id": "7",
+      "name": "Crystal Clear Frame",
+      "price": 1899,
+      "category": "Eyeglasses",
+      "brand": "Eye Sight",
+      "description": "Transparent eyewear with a clean and minimal design.",
+      "material": "Acetate",
+      "color": "Transparent",
+      "image": "https://placehold.co/600x450/f1f5f9/475569?text=Crystal+Clear",
+      "stock": 9
+    },
+    {
+      "id": "8",
+      "name": "Sporty Black Shades",
+      "price": 2199,
+      "category": "Sunglasses",
+      "brand": "Eye Sight",
+      "description": "Sport-inspired sunglasses for an active lifestyle.",
+      "material": "TR90",
+      "color": "Black",
+      "image": "https://placehold.co/600x450/d1d5db/111827?text=Sporty+Black",
+      "stock": 4
+    },
+    {
+      "id": "9",
+      "name": "Rose Gold Elegance",
+      "price": 3299,
+      "category": "Eyeglasses",
+      "brand": "Eye Sight",
+      "description": "Elegant rose gold eyewear with a lightweight frame.",
+      "material": "Stainless Steel",
+      "color": "Rose Gold",
+      "image": "https://placehold.co/600x450/fce7f3/9d174d?text=Rose+Gold",
+      "stock": 6
+    },
+    {
+      "id": "10",
+      "name": "Retro Round Frame",
+      "price": 1599,
+      "category": "Eyeglasses",
+      "brand": "Eye Sight",
+      "description": "Vintage-inspired round frames with a stylish finish.",
+      "material": "Acetate",
+      "color": "Brown",
+      "image": "https://placehold.co/600x450/fef3c7/78350f?text=Retro+Round",
+      "stock": 11
+    },
+    {
+      "id": "11",
+      "name": "Premium Brown Shades",
+      "price": 2599,
+      "category": "Sunglasses",
+      "brand": "Eye Sight",
+      "description": "Premium brown sunglasses designed for timeless style.",
+      "material": "Acetate",
+      "color": "Brown",
+      "image": "https://placehold.co/600x450/f5e6d3/78350f?text=Brown+Shades",
+      "stock": 5
+    },
+    {
+      "id": "12",
+      "name": "Executive Silver Frame",
+      "price": 3499,
+      "category": "Eyeglasses",
+      "brand": "Eye Sight",
+      "description": "A refined silver frame for a premium professional look.",
+      "material": "Stainless Steel",
+      "color": "Silver",
+      "image": "https://placehold.co/600x450/e2e8f0/334155?text=Executive+Silver",
+      "stock": 8
+    }
+  ],
+  "users": [],
+  "orders": [],
+  "reviews": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}
