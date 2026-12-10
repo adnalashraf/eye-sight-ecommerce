@@ -1,57 +1,48 @@
-
-import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
 
 import Navbar from "../components/Navbar";
-import { getOrders } from "../services/orderService";
+import { fetchOrders } from "../redux/slice/orderSlice";
 
 function Orders() {
+  const dispatch = useDispatch();
+
   const { user } = useSelector((state) => state.auth);
 
-  const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const {
+    orders,
+    loading,
+    error
+  } = useSelector((state) => state.orders);
 
   useEffect(() => {
-    const fetchOrders = async () => {
-      try {
-        setLoading(true);
-        setError("");
-
-        const data = await getOrders();
-
-        const userOrders = data
-          .filter(
-            (order) =>
-              String(order.userId) === String(user.id)
-          )
-          .sort(
-            (a, b) =>
-              new Date(b.orderDate) - new Date(a.orderDate)
-          );
-
-        setOrders(userOrders);
-      } catch (error) {
-        setError("Failed to load your orders. Please try again.");
-      } finally {
-        setLoading(false);
-      }
-    };
-
     if (user?.id) {
-      fetchOrders();
-    } else {
-      setOrders([]);
-      setLoading(false);
+      dispatch(fetchOrders(user.id));
     }
-  }, [user?.id]);
+  }, [dispatch, user?.id]);
+
+  useEffect(() => {
+    if (error) {
+      toast.error("Failed to load your orders. Please try again.");
+    }
+  }, [error]);
+
+  const handleRetry = () => {
+    if (user?.id) {
+      dispatch(fetchOrders(user.id));
+    }
+  };
+
+  const formatPrice = (price) =>
+    `₹${Number(price || 0).toLocaleString("en-IN")}`;
 
   const getStatusStyle = (status) => {
     const currentStatus = status?.toLowerCase();
 
     if (currentStatus === "delivered") {
-      return "bg-green-100 text-green-700";
+      return "bg-[#DDE3D6] text-[#0F3D33]";
     }
 
     if (currentStatus === "cancelled") {
@@ -62,44 +53,46 @@ function Orders() {
       return "bg-blue-100 text-blue-700";
     }
 
-    return "bg-yellow-100 text-yellow-700";
+    return "bg-[#F6EED9] text-[#856A2D]";
   };
 
   return (
     <>
       <Navbar />
 
-      <div className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 md:py-14">
+      <div className="min-h-screen bg-[#F6F3EA] px-4 py-10 sm:px-6 md:py-14">
         <div className="mx-auto max-w-6xl">
 
           {/* Page Heading */}
           <div className="mb-10">
-            <p className="mb-2 text-sm font-semibold uppercase tracking-[3px] text-blue-600">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-[#C9A961]">
               Eye Sight
             </p>
 
-            <h1 className="text-3xl font-bold text-slate-900 sm:text-4xl">
+            <h1 className="text-3xl font-bold text-[#0F3D33] sm:text-4xl">
               My Orders
             </h1>
 
-            <p className="mt-3 text-sm text-slate-500 sm:text-base">
+            <p className="mt-3 text-sm text-[#4A5A54] sm:text-base">
               Track your purchases and view your order history.
             </p>
           </div>
 
           {/* Order Count */}
           {!loading && !error && orders.length > 0 && (
-            <div className="mb-6 flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5">
+            <div className="mb-6 flex items-center justify-between rounded-xl border border-[#DDE3D6] bg-white p-5">
               <div>
-                <h2 className="font-bold text-slate-900">
+                <h2 className="font-bold text-[#0F3D33]">
                   Your Order History
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">
-                  {orders.length} {orders.length === 1 ? "order" : "orders"} found
+
+                <p className="mt-1 text-sm text-[#4A5A54]">
+                  {orders.length}{" "}
+                  {orders.length === 1 ? "order" : "orders"} found
                 </p>
               </div>
 
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-xl text-blue-600">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#DDE3D6] text-xl text-[#0F3D33]">
                 📦
               </div>
             </div>
@@ -107,10 +100,10 @@ function Orders() {
 
           {/* Loading */}
           {loading && (
-            <div className="rounded-2xl border border-slate-100 bg-white px-5 py-16 text-center shadow-sm">
-              <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-blue-100 border-t-blue-600"></div>
+            <div className="rounded-2xl border border-[#DDE3D6] bg-white px-5 py-16 text-center shadow-sm">
+              <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#DDE3D6] border-t-[#0F3D33]" />
 
-              <p className="font-medium text-slate-600">
+              <p className="font-medium text-[#4A5A54]">
                 Loading your orders...
               </p>
             </div>
@@ -120,30 +113,38 @@ function Orders() {
           {!loading && error && (
             <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center">
               <p className="font-medium text-red-600">
-                {error}
+                Unable to load your orders.
               </p>
+
+              <button
+                type="button"
+                onClick={handleRetry}
+                className="mt-4 rounded-lg bg-[#0F3D33] px-6 py-2 font-semibold text-white transition hover:bg-[#0A2B24]"
+              >
+                Try Again
+              </button>
             </div>
           )}
 
           {/* Empty Orders */}
           {!loading && !error && orders.length === 0 && (
-            <div className="rounded-2xl border border-slate-100 bg-white px-5 py-16 text-center shadow-sm">
+            <div className="rounded-2xl border border-[#DDE3D6] bg-white px-5 py-16 text-center shadow-sm">
 
-              <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-blue-50 text-4xl">
+              <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#DDE3D6] text-4xl">
                 🛍️
               </div>
 
-              <h2 className="text-2xl font-bold text-slate-900">
+              <h2 className="text-2xl font-bold text-[#0F3D33]">
                 No Orders Yet
               </h2>
 
-              <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-500">
+              <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#4A5A54]">
                 You haven't placed any orders yet. Explore our eyewear collection and find your perfect style.
               </p>
 
               <Link
                 to="/"
-                className="mt-7 inline-flex items-center justify-center rounded-lg bg-blue-600 px-7 py-3 font-semibold text-white transition hover:bg-blue-700"
+                className="mt-7 inline-flex items-center justify-center rounded-lg bg-[#0F3D33] px-7 py-3 font-semibold text-white transition hover:bg-[#0A2B24]"
               >
                 Start Shopping
               </Link>
@@ -157,29 +158,32 @@ function Orders() {
               {orders.map((order) => (
                 <div
                   key={order.id}
-                  className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:shadow-md"
+                  className="overflow-hidden rounded-2xl border border-[#DDE3D6] bg-white shadow-sm transition hover:shadow-md"
                 >
 
                   {/* Order Header */}
-                  <div className="flex flex-col gap-4 border-b border-slate-100 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+                  <div className="flex flex-col gap-4 border-b border-[#DDE3D6] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
 
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#4A5A54]">
                         Order ID
                       </p>
 
-                      <h2 className="mt-1 break-all text-lg font-bold text-slate-900">
+                      <h2 className="mt-1 break-all text-lg font-bold text-[#0F3D33]">
                         #{order.id}
                       </h2>
 
-                      <p className="mt-2 text-sm text-slate-500">
+                      <p className="mt-2 text-sm text-[#4A5A54]">
                         Ordered on{" "}
                         {order.orderDate
-                          ? new Date(order.orderDate).toLocaleDateString("en-IN", {
-                              day: "numeric",
-                              month: "long",
-                              year: "numeric",
-                            })
+                          ? new Date(order.orderDate).toLocaleDateString(
+                              "en-IN",
+                              {
+                                day: "numeric",
+                                month: "long",
+                                year: "numeric"
+                              }
+                            )
                           : "Date unavailable"}
                       </p>
                     </div>
@@ -200,10 +204,10 @@ function Orders() {
                     {order.items?.map((item, index) => (
                       <div
                         key={item.id || index}
-                        className="flex flex-col gap-4 border-b border-slate-100 pb-5 last:border-0 last:pb-0 sm:flex-row sm:items-center"
+                        className="flex flex-col gap-4 border-b border-[#DDE3D6] pb-5 last:border-0 last:pb-0 sm:flex-row sm:items-center"
                       >
 
-                        <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+                        <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#F6F3EA]">
                           {item.image ? (
                             <img
                               src={item.image}
@@ -218,28 +222,28 @@ function Orders() {
                         </div>
 
                         <div className="min-w-0 flex-1">
-                          <h3 className="font-bold text-slate-900">
+                          <h3 className="font-bold text-[#0F3D33]">
                             {item.name || "Eyewear Product"}
                           </h3>
 
-                          <p className="mt-2 text-sm text-slate-500">
+                          <p className="mt-2 text-sm text-[#4A5A54]">
                             Quantity: {item.quantity}
                           </p>
 
-                          <p className="mt-1 text-sm text-slate-500">
-                            Unit Price: ₹{Number(item.price).toLocaleString("en-IN")}
+                          <p className="mt-1 text-sm text-[#4A5A54]">
+                            Unit Price: {formatPrice(item.price)}
                           </p>
                         </div>
 
                         <div className="sm:text-right">
-                          <p className="text-xs text-slate-400">
+                          <p className="text-xs text-[#4A5A54]">
                             Item Total
                           </p>
 
-                          <p className="mt-1 text-lg font-bold text-slate-900">
-                            ₹{(
+                          <p className="mt-1 text-lg font-bold text-[#0F3D33]">
+                            {formatPrice(
                               Number(item.price) * Number(item.quantity)
-                            ).toLocaleString("en-IN")}
+                            )}
                           </p>
                         </div>
 
@@ -249,29 +253,33 @@ function Orders() {
                   </div>
 
                   {/* Order Total */}
-                  <div className="border-t border-slate-100 bg-slate-50 p-5 sm:p-6">
+                  <div className="border-t border-[#DDE3D6] bg-[#F6F3EA] p-5 sm:p-6">
 
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 
                       <div>
-                        <p className="text-sm text-slate-500">
+                        <p className="text-sm text-[#4A5A54]">
                           Delivery Address
                         </p>
 
-                        <p className="mt-1 text-sm font-medium text-slate-800">
-                          {[order.address, order.city, order.pincode]
+                        <p className="mt-1 text-sm font-medium text-[#17201D]">
+                          {[
+                            order.address,
+                            order.city,
+                            order.pincode
+                          ]
                             .filter(Boolean)
                             .join(", ") || "Address unavailable"}
                         </p>
                       </div>
 
                       <div className="sm:text-right">
-                        <p className="text-sm text-slate-500">
+                        <p className="text-sm text-[#4A5A54]">
                           Total Amount
                         </p>
 
-                        <p className="mt-1 text-2xl font-bold text-blue-600">
-                          ₹{Number(order.totalAmount || 0).toLocaleString("en-IN")}
+                        <p className="mt-1 text-2xl font-bold text-[#0F3D33]">
+                          {formatPrice(order.totalAmount)}
                         </p>
                       </div>
 

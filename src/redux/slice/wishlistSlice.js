@@ -1,16 +1,36 @@
 
 import { createSlice } from "@reduxjs/toolkit";
 
-// Get saved wishlist
-const savedWishlist = localStorage.getItem("wishlistItems");
+// Load saved wishlist for the current user
+const getSavedWishlist = () => {
+  try {
+    const user = JSON.parse(
+      localStorage.getItem("user") || "null"
+    );
+
+    const userId = user?.id || "guest";
+
+    const savedWishlist = localStorage.getItem(
+      `wishlistItems_${userId}`
+    );
+
+    const parsedWishlist = savedWishlist
+      ? JSON.parse(savedWishlist)
+      : [];
+
+    return Array.isArray(parsedWishlist)
+      ? parsedWishlist
+      : [];
+  } catch {
+    return [];
+  }
+};
 
 const wishlistSlice = createSlice({
   name: "wishlist",
 
   initialState: {
-    wishlistItems: savedWishlist
-      ? JSON.parse(savedWishlist)
-      : []
+    wishlistItems: getSavedWishlist()
   },
 
   reducers: {
@@ -22,28 +42,22 @@ const wishlistSlice = createSlice({
       if (!exists) {
         state.wishlistItems.push(action.payload);
       }
-
-      localStorage.setItem(
-        "wishlistItems",
-        JSON.stringify(state.wishlistItems)
-      );
     },
 
     removeFromWishlist: (state, action) => {
       state.wishlistItems = state.wishlistItems.filter(
         (item) => item.id !== action.payload
       );
-
-      localStorage.setItem(
-        "wishlistItems",
-        JSON.stringify(state.wishlistItems)
-      );
     },
 
     clearWishlist: (state) => {
       state.wishlistItems = [];
+    },
 
-      localStorage.removeItem("wishlistItems");
+    setWishlistItems: (state, action) => {
+      state.wishlistItems = Array.isArray(action.payload)
+        ? action.payload
+        : [];
     }
   }
 });
@@ -51,7 +65,8 @@ const wishlistSlice = createSlice({
 export const {
   addToWishlist,
   removeFromWishlist,
-  clearWishlist
+  clearWishlist,
+  setWishlistItems
 } = wishlistSlice.actions;
 
 export default wishlistSlice.reducer;

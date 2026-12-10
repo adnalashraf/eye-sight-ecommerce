@@ -1,14 +1,29 @@
 
 import { createSlice } from "@reduxjs/toolkit";
 
-// Get saved cart from localStorage
-const savedCart = localStorage.getItem("cartItems");
+// Get the current user's saved cart
+const getSavedCart = () => {
+  try {
+    const savedUser = JSON.parse(
+      localStorage.getItem("user") || "null"
+    );
+
+    const userId = savedUser?.id || "guest";
+    const savedCart = localStorage.getItem(`cartItems_${userId}`);
+
+    const parsedCart = savedCart ? JSON.parse(savedCart) : [];
+
+    return Array.isArray(parsedCart) ? parsedCart : [];
+  } catch {
+    return [];
+  }
+};
 
 const cartSlice = createSlice({
   name: "cart",
 
   initialState: {
-    cartItems: savedCart ? JSON.parse(savedCart) : []
+    cartItems: getSavedCart()
   },
 
   reducers: {
@@ -19,29 +34,37 @@ const cartSlice = createSlice({
         (item) => item.id === product.id
       );
 
-      if (existing) {
-        existing.quantity = Math.min(
-          existing.stock,
-          existing.quantity + product.quantity
-        );
-      } else {
-        state.cartItems.push(product);
-      }
-
-      localStorage.setItem(
-        "cartItems",
-        JSON.stringify(state.cartItems)
+      const requestedQuantity = Math.max(
+        1,
+        Number(product.quantity) || 1
       );
+
+      const stock = Number(product.stock);
+
+      if (existing) {
+        const newQuantity =
+          existing.quantity + requestedQuantity;
+
+        existing.quantity = Number.isFinite(stock)
+          ? Math.min(stock, newQuantity)
+          : newQuantity;
+      } else {
+        const quantity = Number.isFinite(stock)
+          ? Math.min(stock, requestedQuantity)
+          : requestedQuantity;
+
+        if (quantity > 0) {
+          state.cartItems.push({
+            ...product,
+            quantity
+          });
+        }
+      }
     },
 
     removeFromCart: (state, action) => {
       state.cartItems = state.cartItems.filter(
         (item) => item.id !== action.payload
-      );
-
-      localStorage.setItem(
-        "cartItems",
-        JSON.stringify(state.cartItems)
       );
     },
 
@@ -50,14 +73,13 @@ const cartSlice = createSlice({
         (item) => item.id === action.payload
       );
 
-      if (item && item.quantity < item.stock) {
+      if (!item) return;
+
+      const stock = Number(item.stock);
+
+      if (!Number.isFinite(stock) || item.quantity < stock) {
         item.quantity += 1;
       }
-
-      localStorage.setItem(
-        "cartItems",
-        JSON.stringify(state.cartItems)
-      );
     },
 
     decreaseQuantity: (state, action) => {
@@ -68,17 +90,16 @@ const cartSlice = createSlice({
       if (item && item.quantity > 1) {
         item.quantity -= 1;
       }
-
-      localStorage.setItem(
-        "cartItems",
-        JSON.stringify(state.cartItems)
-      );
     },
 
     clearCart: (state) => {
       state.cartItems = [];
+    },
 
-      localStorage.removeItem("cartItems");
+    setCartItems: (state, action) => {
+      state.cartItems = Array.isArray(action.payload)
+        ? action.payload
+        : [];
     }
   }
 });
@@ -88,7 +109,8 @@ export const {
   removeFromCart,
   increaseQuantity,
   decreaseQuantity,
-  clearCart
+  clearCart,
+  setCartItems
 } = cartSlice.actions;
 
 export default cartSlice.reducer;

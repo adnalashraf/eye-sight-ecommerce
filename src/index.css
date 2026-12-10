@@ -1,1 +1,186 @@
+
 @import "tailwindcss";
+
+/* =================================
+   EYE SIGHT - BRAND COLOR SYSTEM
+================================= */
+
+:root {
+  --ink: #0F3D33;
+  --deep: #0A2B24;
+
+  --gold: #C9A961;
+  --gold-hover: #D8BC78;
+
+  --bg: #F6F3EA;
+  --text: #17201D;
+
+  --soft: #DDE3D6;
+  --soft-hover: #D1DAC9;
+
+  --muted: #4A5A54;
+
+  --white: #FFFEFA;
+
+  --border: #DDE3D6;
+
+  --shadow: 0 4px 20px rgba(15, 61, 51, 0.08);
+}
+
+/* =================================
+   GLOBAL RESET
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* =================================
+   SELECTION
+================================= */
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* =================================
+   REUSABLE BRAND STYLES
+================================= */
+
+.brand-bg {
+  background-color: var(--ink);
+}
+
+.deep-bg {
+  background-color: var(--deep);
+}
+
+.gold-bg {
+  background-color: var(--gold);
+  color: var(--ink);
+}
+
+.ivory-bg {
+  background-color: var(--bg);
+}
+
+.sage-bg {
+  background-color: var(--soft);
+}
+
+.brand-text {
+  color: var(--ink);
+}
+
+.gold-text {
+  color: var(--gold);
+}
+
+.muted-text {
+  color: var(--muted);
+}
+
+.brand-border {
+  border-color: var(--gold);
+}
+
+/* =================================
+   PRIMARY BUTTON
+================================= */
+
+.b1 {
+  background-color: var(--gold);
+  color: var(--ink);
+  border: 1px solid var(--gold);
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.b1:hover {
+  background-color: var(--gold-hover);
+  border-color: var(--gold-hover);
+}
+
+/* =================================
+   PRODUCT IMAGE BACKGROUND
+================================= */
+
+.prod .img {
+  background-color: var(--soft);
+  transition: background-color 0.3s ease;
+}
+
+.prod:hover .img {
+  background-color: var(--soft-hover);
+}
+
+/* =================================
+   INPUT FOCUS
+================================= */
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(201, 169, 97, 0.18);
+}
+
+/* =================================
+   SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* =================================
+   LINKS
+================================= */
+
+a {
+  text-decoration: none;
+}
+
+/* =================================
+   TRANSITIONS
+================================= */
+
+button,
+a {
+  transition: all 0.25s ease;
+}

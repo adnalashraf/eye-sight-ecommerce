@@ -1,32 +1,33 @@
 
 import { createSlice } from "@reduxjs/toolkit";
 
-const savedUser = localStorage.getItem("user");
+// Get saved user from localStorage
+const getSavedUser = () => {
+  try {
+    const savedUser = localStorage.getItem("user");
+    return savedUser ? JSON.parse(savedUser) : null;
+  } catch {
+    return null;
+  }
+};
 
 const authSlice = createSlice({
   name: "auth",
 
   initialState: {
-    user: savedUser ? JSON.parse(savedUser) : null,
-    isLoggedIn: savedUser ? true : false
+    user: getSavedUser(),
+    isLoggedIn: Boolean(getSavedUser())
   },
 
   reducers: {
     login: (state, action) => {
       state.user = action.payload;
       state.isLoggedIn = true;
-
-      localStorage.setItem(
-        "user",
-        JSON.stringify(action.payload)
-      );
     },
 
     logout: (state) => {
       state.user = null;
       state.isLoggedIn = false;
-
-      localStorage.removeItem("user");
     }
   }
 });

@@ -3,99 +3,149 @@ import { Link } from "react-router-dom";
 
 function Hero() {
   return (
-    <section className="bg-blue-50 overflow-hidden">
+    <section
+      className="relative min-h-[650px] md:min-h-[720px] flex items-center overflow-hidden"
+      style={{
+        backgroundColor: "#0F3D33",
+        backgroundImage: "url('/images/hero-banner.jpg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat"
+      }}
+    >
+      {/* Dark Overlay for Text Visibility */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(10,43,36,0.94) 0%, rgba(10,43,36,0.78) 50%, rgba(10,43,36,0.35) 100%)"
+        }}
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Hero Content */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20">
 
-        <div className="min-h-[500px] md:min-h-[580px] flex flex-col md:flex-row items-center justify-between gap-10 py-12 md:py-16">
+        <div className="max-w-3xl text-center md:text-left">
 
-          {/* Hero Content */}
+          <div className="flex items-center justify-center md:justify-start gap-3 mb-6">
+            <span
+              className="w-10 h-px"
+              style={{ backgroundColor: "#C9A961" }}
+            />
 
-          <div className="w-full md:w-1/2 text-center md:text-left">
-
-            <p className="text-blue-600 uppercase tracking-[3px] font-semibold text-xs sm:text-sm mb-5">
+            <p
+              className="uppercase tracking-[0.3em] font-semibold text-xs sm:text-sm"
+              style={{ color: "#C9A961" }}
+            >
               Discover Your Style
             </p>
+          </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
-              See The World
-              <span className="block text-blue-600">
-                In A New Style.
-              </span>
-            </h1>
+          <h1
+            className="text-4xl sm:text-5xl lg:text-7xl font-serif font-bold leading-tight"
+            style={{ color: "#F6F3EA" }}
+          >
+            See The World
 
-            <p className="text-gray-600 text-base sm:text-lg mt-6 max-w-lg mx-auto md:mx-0 leading-8">
-              Explore premium eyewear designed for comfort,
-              confidence and timeless style. Find the perfect
-              frames that express your personality.
-            </p>
+            <span
+              className="block mt-2"
+              style={{ color: "#C9A961" }}
+            >
+              In A New Style.
+            </span>
+          </h1>
 
-            <div className="mt-8 flex justify-center md:justify-start">
+          <p
+            className="text-base sm:text-lg mt-7 max-w-xl mx-auto md:mx-0 leading-8"
+            style={{ color: "#F6F3EA" }}
+          >
+            Explore premium eyewear designed for comfort,
+            confidence and timeless style. Find the perfect
+            frames that express your personality.
+          </p>
 
-              <Link
-                to="/eyeglasses"
-                className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded-lg transition duration-300 shadow-md hover:shadow-lg"
-              >
-                Shop Now →
-              </Link>
+          {/* Shopping Buttons */}
+          <div className="mt-9 flex flex-wrap justify-center md:justify-start gap-4">
 
-            </div>
+            <Link
+              to="/eyeglasses"
+              className="inline-flex items-center justify-center px-8 py-4 rounded-lg font-semibold transition duration-300 shadow-lg hover:-translate-y-1"
+              style={{
+                backgroundColor: "#C9A961",
+                color: "#0A2B24"
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "#D8BC78";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "#C9A961";
+              }}
+            >
+              Shop Eyeglasses →
+            </Link>
 
-            {/* Features */}
-
-            <div className="mt-10 flex flex-wrap justify-center md:justify-start gap-6 sm:gap-8">
-
-              <div>
-                <p className="text-xl font-bold text-gray-900">
-                  Premium
-                </p>
-                <p className="text-sm text-gray-500">
-                  Quality Frames
-                </p>
-              </div>
-
-              <div>
-                <p className="text-xl font-bold text-gray-900">
-                  Stylish
-                </p>
-                <p className="text-sm text-gray-500">
-                  Modern Designs
-                </p>
-              </div>
-
-              <div>
-                <p className="text-xl font-bold text-gray-900">
-                  Comfort
-                </p>
-                <p className="text-sm text-gray-500">
-                  Everyday Wear
-                </p>
-              </div>
-
-            </div>
+            <Link
+              to="/sunglasses"
+              className="inline-flex items-center justify-center px-8 py-4 rounded-lg font-semibold transition duration-300"
+              style={{
+                color: "#F6F3EA",
+                border: "1px solid #C9A961"
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "#0A2B24";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "transparent";
+              }}
+            >
+              Explore Sunglasses
+            </Link>
 
           </div>
 
-          {/* Hero Image */}
+          {/* Features */}
+          <div className="mt-14 pt-7 flex flex-wrap justify-center md:justify-start gap-8 sm:gap-12 border-t border-white/30">
 
-          <div className="w-full md:w-1/2 flex justify-center">
+            <div>
+              <p
+                className="text-xl font-serif font-bold"
+                style={{ color: "#C9A961" }}
+              >
+                Premium
+              </p>
+              <p className="text-sm mt-1 text-white">
+                Quality Frames
+              </p>
+            </div>
 
-            <div className="w-full max-w-[550px]">
+            <div>
+              <p
+                className="text-xl font-serif font-bold"
+                style={{ color: "#C9A961" }}
+              >
+                Stylish
+              </p>
+              <p className="text-sm mt-1 text-white">
+                Modern Designs
+              </p>
+            </div>
 
-              <img
-                src="https://placehold.co/550x400/e0edff/2563eb?text=Premium+Eyewear"
-                alt="Premium Eye Sight eyewear collection"
-                className="w-full h-auto object-cover rounded-2xl shadow-xl"
-              />
-
+            <div>
+              <p
+                className="text-xl font-serif font-bold"
+                style={{ color: "#C9A961" }}
+              >
+                Comfort
+              </p>
+              <p className="text-sm mt-1 text-white">
+                Everyday Wear
+              </p>
             </div>
 
           </div>
 
         </div>
-
       </div>
-
     </section>
   );
 }

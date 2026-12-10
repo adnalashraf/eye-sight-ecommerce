@@ -1,32 +1,37 @@
 
 # Eye Sight 👓
 
-A premium eyewear e-commerce website built with React. Shop stylish eyeglasses and sunglasses through a clean, modern shopping experience.
+A premium eyewear e-commerce website built with React. Eye Sight provides a modern shopping experience for eyeglasses and sunglasses, with product browsing, wishlist, cart, checkout, and order management.
 
 ## Features
 
 - Premium homepage and responsive design
 - Browse eyeglasses and sunglasses
-- Product search, filtering and sorting
+- Product search, category filtering and price sorting
 - Product details and customer reviews
+- Product pagination
 - Add to cart and manage quantities
 - Wishlist management
 - User registration and login
-- Protected dashboard
+- Persistent user authentication
+- Protected routes
+- User dashboard
 - Checkout and order placement
 - Order history
+- Toast notifications
 - Responsive layout for mobile and desktop
 
 ## Technologies Used
 
 - React
 - Vite
+- JavaScript
 - Tailwind CSS
 - Redux Toolkit
 - React Router DOM
 - Axios
 - JSON Server
-- JavaScript
+- React Hot Toast
 
 ## Project Setup
 
@@ -48,35 +53,29 @@ cd ecommerce-project
 npm install
 ```
 
-### 4. Create the database
+### 4. Configure environment variables
 
-Copy the example database:
+Create a `.env` file in the project root.
 
-**Windows PowerShell:**
+Add the following:
 
-```powershell
-Copy-Item db.example.json db.json
+```env
+VITE_API_URL=http://localhost:3000
 ```
 
-**Mac / Linux:**
-
-```bash
-cp db.example.json db.json
-```
+The `.env.example` file is provided as a template.
 
 ### 5. Start JSON Server
 
-Open a terminal and run:
+Open a terminal in the project folder and run:
 
 ```bash
-npx json-server --watch db.json --port 3000
+npx json-server db.json --port 3000
 ```
 
 The backend API will run at:
 
-```text
 http://localhost:3000
-```
 
 ### 6. Start the React application
 
@@ -88,20 +87,42 @@ npm run dev
 
 Open the local URL displayed in your terminal.
 
+## Available API Endpoints
+
+| Endpoint | Description |
+|---|---|
+| GET /products | Fetch all products |
+| GET /products/:id | Fetch a product by ID |
+| GET /users | Fetch users |
+| POST /users | Register a user |
+| GET /orders | Fetch orders |
+| POST /orders | Place an order |
+
+Additional update and delete operations are implemented in the service layer where applicable.
+
 ## Project Structure
 
 ```text
 ecommerce-project/
 ├── public/
 ├── src/
+│   ├── assets/
 │   ├── components/
 │   ├── pages/
 │   ├── redux/
+│   │   ├── slice/
+│   │   └── store.js
 │   ├── services/
+│   │   ├── api.js
+│   │   ├── productService.js
+│   │   ├── userService.js
+│   │   └── orderService.js
 │   ├── App.jsx
 │   └── main.jsx
-├── db.example.json
+├── .env
+├── .env.example
 ├── .gitignore
+├── db.json
 ├── index.html
 ├── package.json
 └── README.md
@@ -109,11 +130,16 @@ ecommerce-project/
 
 ## Database
 
-This project uses JSON Server as a mock backend.
+This project uses JSON Server as a mock REST API backend.
 
-The example database contains sample products. Users, orders and reviews start as empty collections. You can create your own account and add data while running the application.
+The database contains resources such as:
 
-The actual `db.json` file is excluded from Git to protect local data.
+- Products
+- Users
+- Orders
+- Reviews
+
+All application data interactions are handled through API services using Axios.
 
 ## Brand Identity
 
@@ -121,8 +147,32 @@ The actual `db.json` file is excluded from Git to protect local data.
 
 **Style:** Premium and Luxury
 
-**Colors:** White and Blue
+**Primary Colors:**
+- Emerald: `#0F3D33`
+- Deep Emerald: `#0A2B24`
+- Antique Gold: `#C9A961`
+- Ivory: `#F6F3EA`
+
+## Available Scripts
+
+### Start development server
+
+```bash
+npm run dev
+```
+
+### Build production version
+
+```bash
+npm run build
+```
+
+### Run ESLint
+
+```bash
+npm run lint
+```
 
 ## Developer
 
-Developed as a frontend e-commerce project using React and modern web technologies.
+Developed as a frontend e-commerce project using React, Redux Toolkit, and JSON Server.

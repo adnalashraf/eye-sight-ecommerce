@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
+import toast from "react-hot-toast";
 
 import { login } from "../redux/slice/authSlice";
 import { loginUser } from "../services/authService";
@@ -9,7 +10,6 @@ import { loginUser } from "../services/authService";
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -18,7 +18,12 @@ function Login() {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    setError("");
+
+    if (!email.trim() || !password.trim()) {
+      toast.error("Please enter your email and password.");
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -26,29 +31,30 @@ function Login() {
 
       dispatch(login(user));
 
-      alert("Login successful!");
+      toast.success("Login successful!");
+
       navigate("/");
     } catch (error) {
-      setError(error.message || "Invalid email or password.");
+      toast.error(error.message || "Invalid email or password.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-blue-50 via-white to-slate-100 px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center bg-[#F6F3EA] px-4 py-10">
 
       <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl md:grid-cols-2">
 
         {/* Left Side */}
-        <div className="hidden flex-col justify-between bg-gradient-to-br from-blue-800 to-blue-500 p-10 text-white md:flex">
+        <div className="hidden flex-col justify-between bg-gradient-to-br from-[#0A2B24] to-[#0F3D33] p-10 text-white md:flex">
 
           <Link to="/" className="text-3xl font-bold tracking-tight">
-            Eye Sight<span className="text-blue-200">.</span>
+            Eye Sight<span className="text-[#C9A961]">.</span>
           </Link>
 
           <div>
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[4px] text-blue-200">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[4px] text-[#C9A961]">
               See the Difference
             </p>
 
@@ -58,7 +64,7 @@ function Login() {
               Clear Vision.
             </h1>
 
-            <p className="mt-5 max-w-sm leading-7 text-blue-100">
+            <p className="mt-5 max-w-sm leading-7 text-[#DDE3D6]">
               Discover premium eyewear designed for comfort, confidence and everyday style.
             </p>
 
@@ -67,7 +73,7 @@ function Login() {
             </div>
           </div>
 
-          <p className="text-sm text-blue-200">
+          <p className="text-sm text-[#DDE3D6]">
             © {new Date().getFullYear()} Eye Sight. All rights reserved.
           </p>
 
@@ -80,22 +86,22 @@ function Login() {
 
             <Link
               to="/"
-              className="text-2xl font-bold tracking-tight text-blue-600 md:hidden"
+              className="text-2xl font-bold tracking-tight text-[#0F3D33] md:hidden"
             >
-              Eye Sight.
+              Eye Sight<span className="text-[#C9A961]">.</span>
             </Link>
 
             <div className="mt-6 md:mt-0">
 
-              <p className="text-sm font-semibold uppercase tracking-[3px] text-blue-600">
+              <p className="text-sm font-semibold uppercase tracking-[3px] text-[#C9A961]">
                 Welcome Back
               </p>
 
-              <h2 className="mt-3 text-3xl font-bold text-slate-900">
+              <h2 className="mt-3 text-3xl font-bold text-[#0F3D33]">
                 Login to Your Account
               </h2>
 
-              <p className="mt-3 text-sm leading-6 text-slate-500">
+              <p className="mt-3 text-sm leading-6 text-[#4A5A54]">
                 Enter your details to access your Eye Sight account.
               </p>
 
@@ -105,7 +111,7 @@ function Login() {
 
               {/* Email */}
               <div>
-                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                <label className="mb-2 block text-sm font-semibold text-[#0F3D33]">
                   Email Address
                 </label>
 
@@ -116,13 +122,13 @@ function Login() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   autoComplete="email"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                  className="w-full rounded-xl border border-[#DDE3D6] bg-[#F6F3EA]/40 px-4 py-3.5 text-[#17201D] outline-none transition placeholder:text-[#4A5A54] focus:border-[#C9A961] focus:bg-white focus:ring-4 focus:ring-[#C9A961]/20"
                 />
               </div>
 
               {/* Password */}
               <div>
-                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                <label className="mb-2 block text-sm font-semibold text-[#0F3D33]">
                   Password
                 </label>
 
@@ -134,31 +140,24 @@ function Login() {
                     onChange={(e) => setPassword(e.target.value)}
                     required
                     autoComplete="current-password"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 pr-20 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                    className="w-full rounded-xl border border-[#DDE3D6] bg-[#F6F3EA]/40 px-4 py-3.5 pr-20 text-[#17201D] outline-none transition placeholder:text-[#4A5A54] focus:border-[#C9A961] focus:bg-white focus:ring-4 focus:ring-[#C9A961]/20"
                   />
 
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-blue-600 hover:text-blue-800"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#0F3D33] hover:text-[#C9A961]"
                   >
                     {showPassword ? "Hide" : "Show"}
                   </button>
                 </div>
               </div>
 
-              {/* Error */}
-              {error && (
-                <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-600">
-                  {error}
-                </div>
-              )}
-
               {/* Login Button */}
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-blue-600 py-3.5 font-semibold text-white shadow-md transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-xl bg-[#0F3D33] py-3.5 font-semibold text-white shadow-md transition hover:bg-[#0A2B24] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? "Logging in..." : "Login to Account"}
               </button>
@@ -167,11 +166,11 @@ function Login() {
 
             <div className="mt-8 text-center">
 
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-[#4A5A54]">
                 Don't have an account?{" "}
                 <Link
                   to="/register"
-                  className="font-bold text-blue-600 hover:text-blue-800"
+                  className="font-bold text-[#0F3D33] hover:text-[#C9A961]"
                 >
                   Create Account
                 </Link>
@@ -179,7 +178,7 @@ function Login() {
 
               <Link
                 to="/"
-                className="mt-5 inline-block text-sm font-medium text-slate-500 transition hover:text-blue-600"
+                className="mt-5 inline-block text-sm font-medium text-[#4A5A54] transition hover:text-[#C9A961]"
               >
                 ← Back to Home
               </Link>
