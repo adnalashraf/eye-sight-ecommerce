@@ -1,25 +1,57 @@
 
 # Eye Sight 👓
 
-A premium eyewear e-commerce website built with React. Eye Sight provides a modern shopping experience for eyeglasses and sunglasses, with product browsing, wishlist, cart, checkout, and order management.
+A premium eyewear e-commerce website developed using React, Redux Toolkit, and JSON Server.
+
+Eye Sight provides users with a modern shopping experience where they can browse eyewear products, view product details, manage their cart and wishlist, complete checkout, and track their orders.
 
 ## Features
 
-- Premium homepage and responsive design
-- Browse eyeglasses and sunglasses
-- Product search, category filtering and price sorting
-- Product details and customer reviews
-- Product pagination
-- Add to cart and manage quantities
-- Wishlist management
-- User registration and login
-- Persistent user authentication
-- Protected routes
-- User dashboard
-- Checkout and order placement
-- Order history
-- Toast notifications
-- Responsive layout for mobile and desktop
+### Product Management
+- Fetch products from JSON Server.
+- Browse eyeglasses and sunglasses.
+- Search products by name.
+- Filter products by category and price range.
+- Sort products by price.
+- Product pagination.
+- View detailed product information.
+- Display product stock availability.
+
+### Authentication
+- User registration and login.
+- Prevent duplicate email registration.
+- Persist user login information.
+- Logout functionality.
+- Display logged-in user information.
+- Protected routes for authenticated users.
+
+### Shopping Cart
+- Add products to cart.
+- Increase and decrease product quantities.
+- Remove products from cart.
+- Calculate total price.
+- Validate available product stock.
+- Maintain user-specific cart data.
+
+### Wishlist
+- Add products to wishlist.
+- Remove products from wishlist.
+- Move wishlist products to cart.
+- Display an empty wishlist state.
+
+### Checkout and Orders
+- Display order summary.
+- Enter delivery information.
+- Place orders through JSON Server.
+- Clear cart after successful order placement.
+- View order history.
+- User dashboard.
+
+### Additional Features
+- Customer product reviews.
+- Toast notifications.
+- Loading and empty states.
+- Responsive design for desktop and mobile.
 
 ## Technologies Used
 
@@ -28,6 +60,7 @@ A premium eyewear e-commerce website built with React. Eye Sight provides a mode
 - JavaScript
 - Tailwind CSS
 - Redux Toolkit
+- React Redux
 - React Router DOM
 - Axios
 - JSON Server
@@ -41,7 +74,7 @@ A premium eyewear e-commerce website built with React. Eye Sight provides a mode
 git clone YOUR_GITHUB_REPOSITORY_URL
 ```
 
-### 2. Open the project folder
+### 2. Navigate to the project folder
 
 ```bash
 cd ecommerce-project
@@ -57,13 +90,13 @@ npm install
 
 Create a `.env` file in the project root.
 
-Add the following:
+Add:
 
 ```env
 VITE_API_URL=http://localhost:3000
 ```
 
-The `.env.example` file is provided as a template.
+The project also includes a `.env.example` file as a template.
 
 ### 5. Start JSON Server
 
@@ -73,9 +106,11 @@ Open a terminal in the project folder and run:
 npx json-server db.json --port 3000
 ```
 
-The backend API will run at:
+JSON Server will provide the backend API at:
 
+```text
 http://localhost:3000
+```
 
 ### 6. Start the React application
 
@@ -85,40 +120,71 @@ Open another terminal in the project folder and run:
 npm run dev
 ```
 
-Open the local URL displayed in your terminal.
+Open the local URL displayed in the terminal.
 
-## Available API Endpoints
+## API Endpoints
 
-| Endpoint | Description |
+The project uses JSON Server to simulate REST API resources.
+
+| Resource | Purpose |
 |---|---|
-| GET /products | Fetch all products |
-| GET /products/:id | Fetch a product by ID |
-| GET /users | Fetch users |
-| POST /users | Register a user |
-| GET /orders | Fetch orders |
-| POST /orders | Place an order |
+| `/products` | Product information |
+| `/users` | User information and authentication |
+| `/orders` | Customer orders |
+| `/reviews` | Product reviews |
 
-Additional update and delete operations are implemented in the service layer where applicable.
+The application communicates with the backend through Axios services.
+
+Available service operations include fetching, creating, updating, and deleting records where implemented.
 
 ## Project Structure
 
 ```text
 ecommerce-project/
+│
 ├── public/
+│   └── images/
+│
 ├── src/
 │   ├── assets/
+│   │
 │   ├── components/
+│   │   ├── Footer.jsx
+│   │   ├── Hero.jsx
+│   │   └── Navbar.jsx
+│   │
 │   ├── pages/
+│   │   ├── Cart.jsx
+│   │   ├── Checkout.jsx
+│   │   ├── Dashboard.jsx
+│   │   ├── Login.jsx
+│   │   ├── Orders.jsx
+│   │   ├── ProductDetails.jsx
+│   │   ├── Register.jsx
+│   │   └── Wishlist.jsx
+│   │
 │   ├── redux/
 │   │   ├── slice/
+│   │   │   ├── authSlice.js
+│   │   │   ├── cartSlice.js
+│   │   │   ├── orderSlice.js
+│   │   │   ├── productSlice.js
+│   │   │   └── wishlistSlice.js
+│   │   │
 │   │   └── store.js
+│   │
+│   ├── routes/
+│   │   └── ProtectedRoute.jsx
+│   │
 │   ├── services/
 │   │   ├── api.js
-│   │   ├── productService.js
-│   │   ├── userService.js
-│   │   └── orderService.js
+│   │   ├── authService.js
+│   │   ├── orderService.js
+│   │   └── productService.js
+│   │
 │   ├── App.jsx
 │   └── main.jsx
+│
 ├── .env
 ├── .env.example
 ├── .gitignore
@@ -128,26 +194,41 @@ ecommerce-project/
 └── README.md
 ```
 
+## State Management
+
+Redux Toolkit is used to manage shared application state.
+
+The Redux store contains the following slices:
+
+- **authSlice:** Manages authentication and user information.
+- **productSlice:** Manages product information and fetching status.
+- **cartSlice:** Manages shopping cart items and quantities.
+- **wishlistSlice:** Manages wishlist products.
+- **orderSlice:** Manages order information.
+
+Redux Listener Middleware is used for persistence of user-specific cart and wishlist data.
+
 ## Database
 
-This project uses JSON Server as a mock REST API backend.
+JSON Server acts as the mock REST API backend.
 
-The database contains resources such as:
+The `db.json` file contains:
 
 - Products
 - Users
 - Orders
 - Reviews
 
-All application data interactions are handled through API services using Axios.
+Axios services handle communication between the React application and JSON Server.
 
 ## Brand Identity
 
-**Brand:** Eye Sight
+**Brand Name:** Eye Sight
 
-**Style:** Premium and Luxury
+**Design Style:** Premium and Luxury
 
-**Primary Colors:**
+**Color Palette:**
+
 - Emerald: `#0F3D33`
 - Deep Emerald: `#0A2B24`
 - Antique Gold: `#C9A961`
@@ -175,4 +256,4 @@ npm run lint
 
 ## Developer
 
-Developed as a frontend e-commerce project using React, Redux Toolkit, and JSON Server.
+Developed as a React e-commerce project using React, Redux Toolkit, and JSON Server.
