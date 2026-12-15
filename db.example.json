@@ -1,0 +1,61 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Redline",
+      "price": 1499,
+      "gender": "Men",
+      "category": "Casual",
+      "shape": "Rectangular wayfarer",
+      "frame": "Black, red trim",
+      "lens": "Dark grey gradient",
+      "brand": "Eye Sight",
+      "description": "A bold black rectangular wayfarer frame with striking red trim and dark grey gradient lenses.",
+      "material": "Acetate",
+      "color": "Black with red trim",
+      "image": "/images/redline.jpg",
+      "stock": 10,
+      "isTrending": true
+    },
+    {
+      "id": "2",
+      "name": "Havana Square",
+      "price": 1999,
+      "gender": "Unisex",
+      "category": "Casual",
+      "shape": "Square",
+      "frame": "Tortoise brown",
+      "lens": "Brown gradient",
+      "brand": "Eye Sight",
+      "description": "A timeless tortoise square frame paired with warm brown gradient lenses.",
+      "material": "Acetate",
+      "color": "Tortoise brown",
+      "image": "/images/havana-square.jpg",
+      "stock": 8,
+      "isTrending": false
+    },
+    {
+      "id": "3",
+      "name": "Gold Aviator",
+      "price": 2499,
+      "gender": "Unisex",
+      "category": "Classic",
+      "shape": "Aviator",
+      "frame": "Gold metal",
+      "lens": "Green solid",
+      "brand": "Eye Sight",
+      "description": "Classic gold aviator styling with solid green lenses for a refined statement.",
+      "material": "Metal",
+      "color": "Gold and green",
+      "image": "/images/gold-aviator.jpg",
+      "stock": 7,
+      "isTrending": true
+    }
+  ],
+  "users": [],
+  "orders": [],
+  "reviews": [],
+  "carts": [],
+  "wishlists": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}
